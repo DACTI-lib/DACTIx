@@ -1,0 +1,11 @@
+[project]
+name = "dactix"
+version = "0.1.0"
+description = "Adaptive mesh refinement and local time stepping for compressible flow"
+requires-python = ">=3.12"
+# for the case generators: example/mms/derive.py, example/onera_m6/make_stl.py
+dependencies = [
+    "numpy",
+    "scipy>=1.18.0",
+    "sympy",
+]
