@@ -1,0 +1,113 @@
+/* ----- type: Inter for text and JetBrains Mono for code (theme.font in
+   mkdocs.yml), Oxanium for headings, as in the wordmark ----- */
+@font-face {
+  font-family: "Oxanium";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/fonts/Oxanium-SemiBold.ttf") format("truetype");
+}
+
+:root {
+  /* plain fallbacks: Material defines its own font-stack variables on body,
+     where :root cannot see them */
+  --dx-heading-font: "Oxanium", -apple-system, Helvetica, Arial, sans-serif;
+}
+
+.md-typeset {
+  font-size: 0.9rem;      /* body 18 px (Material: 16 px) */
+  line-height: 1.65;
+}
+
+.md-nav,
+.md-sidebar .md-nav__title {
+  font-size: 0.75rem;     /* navigation 15 px (Material: 14 px) */
+}
+
+.md-typeset code,
+.md-typeset pre {
+  font-size: 0.88em;
+}
+
+/* tables and notes: Material fixes them at 0.64rem (13 px) whatever the body */
+.md-typeset table:not([class]),
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.8rem;      /* 16 px */
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--dx-heading-font);
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+  letter-spacing: 0;
+}
+
+.md-typeset h1 { font-size: 2em; }
+.md-typeset h2 { font-size: 1.45em; }
+.md-typeset h3 { font-size: 1.2em; }
+
+/* ----- logo: the version that matches the color scheme ----- */
+/* important: Material's own rule for the logo in the navigation drawer
+   (.md-nav__button.md-logo img) is more specific */
+[data-md-color-scheme="default"] .dx-logo--dark,
+[data-md-color-scheme="slate"] .dx-logo--light {
+  display: none !important;
+}
+
+/* the logo is the lockup (mark + wordmark): taller than Material's 1.2rem,
+   and the site name beside it would repeat the wordmark */
+.md-header__button.md-logo img {
+  height: 1.7rem;
+}
+
+.md-header__title .md-header__topic:first-child {
+  visibility: hidden;
+}
+
+/* the navigation drawer on small screens: the lockup, without the name below */
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary > .md-nav__title {
+    font-size: 0;
+  }
+
+  .md-nav--primary > .md-nav__title .md-nav__button.md-logo img {
+    height: 2.2rem;
+  }
+}
+
+/* ----- header in the logo's colors: white in light mode, navy in dark ----- */
+[data-md-color-scheme="default"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #e6e4f0;
+  --md-primary-bg-color: #171054;
+  --md-primary-bg-color--light: #171054b3;
+  --md-typeset-a-color: #3d3399;
+}
+
+[data-md-color-scheme="default"] .md-header {
+  border-bottom: 1px solid #e6e4f0;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #01083d;
+  --md-primary-fg-color--light: #272068;
+  --md-primary-fg-color--dark: #01083d;
+  --md-primary-bg-color: #f1eefb;
+  --md-primary-bg-color--light: #f1eefbb3;
+  --md-typeset-a-color: #f0a640;
+}
+
+/* ----- math (KaTeX): its glyphs sit beside Inter at about 1.12 of the text,
+   and a long displayed equation scrolls instead of widening the page ----- */
+.md-typeset .katex {
+  font-size: 1.12em;
+}
+
+.md-typeset .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}

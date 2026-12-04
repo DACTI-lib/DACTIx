@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use DACTIx, please cite the paper below."
+title: DACTIx
+type: software
+license: GPL-3.0
+repository-code: "https://github.com/DACTI-lib/DACTIx"
+authors:
+  - family-names: Wang
+    given-names: Yijun
+    affiliation: ETH Zurich
+  - family-names: Luther
+    given-names: Kira
+    affiliation: ETH Zurich
+  - family-names: Jenny
+    given-names: David
+    affiliation: ETH Zurich
+preferred-citation:
+  type: article
+  title: "Dynamic Space-Time Adaptive Volume-of-Fluid Method for Compressible Two-Phase Flows"
+  authors:
+    - family-names: Wang
+      given-names: Yijun
+    - family-names: Luther
+      given-names: Jonas
+    - family-names: Jenny
+      given-names: David
+    - family-names: Jenny
+      given-names: Patrick
+  doi: 10.1016/j.cma.2025.118514
+  journal: "Computer Methods in Applied Mechanics and Engineering"
+  year: 2026
+  month: 2
+  volume: 449
+  start: 118514

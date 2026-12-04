@@ -1,0 +1,80 @@
+site_name: DACTIx
+site_description: Adaptive mesh refinement and adaptive conservative time integration for compressible flow
+site_url: https://dacti-lib.github.io/DACTIx/
+repo_url: https://github.com/DACTI-lib/DACTIx
+repo_name: DACTI-lib/DACTIx
+edit_uri: ""
+copyright: "&copy; 2026 ETH Zurich"
+
+# not pages: the logo's sources and generator (the site uses docs/assets/logo/)
+# and the theme overrides (custom_dir)
+exclude_docs: |
+  /logo/
+  /overrides/
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  favicon: assets/logo/favicon.svg
+  # headings are Oxanium, served from docs/assets/fonts (docs/stylesheets/extra.css)
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+plugins:
+  - search
+  # fonts and scripts from other servers (Google Fonts, MathJax) are downloaded
+  # at build time and served from the site itself, so readers' browsers
+  # contact no third party
+  - privacy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/extra.css
+  - assets/katex/katex.min.css
+
+extra_javascript:
+  - javascripts/katex.js
+  - assets/katex/katex.min.js
+  - assets/katex/contrib/auto-render.min.js
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/install.md
+      - Running a case: getting-started/running.md
+      - "A first case: shock tube": getting-started/first-case.md
+  - Tutorials:
+      - Shock meets a gas bubble: tutorials/shock-bubble.md
+      - Flow past a cylinder: tutorials/cylinder.md
+      - The ONERA M6 wing: tutorials/onera-m6.md
+  - Examples: examples.md
